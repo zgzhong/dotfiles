@@ -160,6 +160,12 @@ claude() {
   command claude "$@"
 }
 
+agy() {
+  HTTP_PROXY={{ $proxy }} HTTPS_PROXY={{ $proxy }} \
+  http_proxy={{ $proxy }} https_proxy={{ $proxy }} \
+  command agy "$@"
+}
+
 {{ $brew_proxy := "" -}}
 {{ if eq $role "office" -}}
 {{   $brew_proxy = "http://127.0.0.1:20170" -}}
