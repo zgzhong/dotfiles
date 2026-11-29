@@ -137,6 +137,13 @@ else
   dump_debug
   exit 1
 fi
+if brew list --cask antigravity-cli >/dev/null 2>&1 && command -v agy >/dev/null 2>&1; then
+  echo "[OK] cask installed: antigravity-cli ($(command -v agy))"
+else
+  echo "[ERROR] Missing cask or binary: antigravity-cli / agy" >&2
+  dump_debug
+  exit 1
+fi
 # claude cask is macOS-only, skip on Linux
 
 phase "validate rust installation"
@@ -228,7 +235,10 @@ assert_file_contains "$HOME/.zshrc" 'codex()'
 assert_file_contains "$HOME/.zshrc" 'command codex "$@"'
 assert_file_not_contains "$HOME/.zshrc" "command \"\${HOMEBREW_PREFIX}/bin/codex\" \"\$@\""
 assert_file_contains "$HOME/.zshrc" 'claude()'
+assert_file_contains "$HOME/.zshrc" 'agy()'
+assert_file_contains "$HOME/.zshrc" 'command agy "$@"'
 assert_file_contains "$HOME/.zshrc" '127.0.0.1:20170'
+assert_file_contains "$HOME/.profile" '.local/bin'
 assert_file_contains "$HOME/.zshrc" 'codex completion zsh'
 assert_file_contains "$HOME/.zshrc" '/opt/tiger/ss_bin'
 assert_file_contains "$HOME/.zshrc" '/opt/tiger/typhoon-blade'

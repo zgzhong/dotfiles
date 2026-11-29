@@ -43,6 +43,7 @@ common_formulae=(
 common_casks=(
   codex
   claude-code@latest
+  antigravity-cli
 )
 
 macos_formulae=(
@@ -87,6 +88,8 @@ if [[ "$os" == "darwin" ]]; then
   for cask in "${macos_casks[@]}"; do
     if brew list --cask "$cask" >/dev/null 2>&1; then
       echo "[chezmoi] $cask already installed"
+    elif [[ "$cask" == "iterm2" && -d "/Applications/iTerm.app" ]]; then
+      echo "[chezmoi] /Applications/iTerm.app already exists outside Homebrew, skipping $cask"
     else
       echo "[chezmoi] brew install --cask $cask"
       brew install --cask "$cask"
