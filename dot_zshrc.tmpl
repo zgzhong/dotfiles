@@ -149,6 +149,10 @@ fi
 {{ end -}}
 codex() {
   EDITOR=vim \
+{{ if ne $role "office" -}}
+  HTTP_PROXY={{ $proxy }} HTTPS_PROXY={{ $proxy }} \
+  http_proxy={{ $proxy }} https_proxy={{ $proxy }} \
+{{ end -}}
   command codex "$@"
 }
 
